@@ -20,8 +20,8 @@ server, no account with us and no API key.
 
 | File | For |
 |---|---|
-| `Terjiman-0.3.2-win-x64.exe` | Windows 10 / 11, 64-bit |
-| `Terjiman-0.3.2-mac-arm64.dmg` | Mac with Apple Silicon (M1 or newer) |
+| `Terjiman-1.0.0-win-x64.exe` | Windows 10 / 11, 64-bit |
+| `Terjiman-1.0.0-mac-arm64.dmg` | Mac with Apple Silicon (M1 or newer) |
 
 Already installed? Windows updates itself. On a Mac, the **System** screen tells you when a new version
 is out and opens the download.
@@ -51,11 +51,16 @@ Terjiman does not have its own AI. It uses the subscription you already pay for.
 | Engine | What you need | Models |
 |---|---|---|
 | **Claude** | Claude Pro or Max, signed in at claude.ai | Sonnet (most books) · Opus (hard books) |
-| **Codex** | ChatGPT Plus, Pro or Business, signed in with ChatGPT | coming in the next update |
+| **Codex** | ChatGPT Plus, Pro or Business, signed in with ChatGPT | GPT-6.2-Sol (most books) · GPT-6.2-Astra (hard books) |
 
-You choose which one you use: **Claude only**, **Codex only**, or **both**. With both, one translates
-and the other can review the finished book (**Review with Claude** / **Review with Codex**). Two
-different models catch different mistakes.
+You choose which one you use on the **Setup** screen: **Claude only**, **Codex only**, or **both**.
+Change it any time in **Settings → AI subscription**. With both:
+
+- **Translates**: which one translates new books. Each book can still pick its own in **Options**.
+- **Reviews**: the checking steps (proofreading, the reverse test, the visual and cover checks) can run
+  on the other one. Two different models catch different mistakes.
+- **Review with Claude** / **Review with Codex** on a finished book: every chapter is proofread again by
+  the one you pick, then the book is rebuilt. Nothing is translated again.
 
 The model choice in **Options**:
 
@@ -69,7 +74,7 @@ judgment always use the strong one: the term judge, the cover designer and the T
 
 ### Windows
 
-1. Run `Terjiman-0.3.2-win-x64.exe`.
+1. Run `Terjiman-1.0.0-win-x64.exe`.
 2. A blue box says **"Windows protected your PC"**. Click **More info**, then **Run anyway**.
 3. Follow the installer. It installs for your user only; no administrator password.
 4. Start **Terjiman** from the Start menu.
@@ -94,9 +99,12 @@ The **Setup** screen checks everything and fixes each line with one click:
 1. **Translation engine**: Terjiman downloads its own private Python (about 150 MB, up to 1 GB on
    disk). A few minutes on fast internet, 15–20 minutes on slow internet. It is not stuck. If the
    connection drops, it waits and carries on.
-2. **Claude Code**: installed with Anthropic's official installer if you don't have it.
-3. **Sign in**: your browser opens the sign-in page. If a terminal window opens instead, finish there.
-4. **Fonts**: the Uyghur book fonts come with the app.
+2. **Which subscription**: pick **Claude only**, **Codex only** or **both**. Only those lines follow.
+3. **Claude Code** / **Codex**: installed with the official installer (Anthropic's / OpenAI's) if you
+   don't have it.
+4. **Sign in**: your browser opens the Claude or ChatGPT sign-in page. If a terminal window opens
+   instead, finish there.
+5. **Fonts**: the Uyghur book fonts come with the app.
 
 All green → **Continue**.
 
@@ -140,6 +148,8 @@ terms that need a person, most-used first.
 - **Internet drops?** The book pauses ("No internet") and continues by itself when it is back.
 - **Limit reached?** The book shows when it will continue and does it by itself.
 - **Your books stay on your computer.** Only the book itself goes to the engine you chose, nowhere else.
+- **Updating to 1.0?** Nothing to do: you keep using Claude as before. To add Codex, open **Settings →
+  AI subscription**.
 - **Updating from 0.3.0 or older?** Install the new version over the old one once. Books, terms and
   settings stay.
 
